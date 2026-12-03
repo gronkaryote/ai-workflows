@@ -1,0 +1,6 @@
+---
+description: PM OS operator instructions
+alwaysApply: true
+---
+
+Read and obey `AGENTS.md` in the root of this project. It is the canonical instruction file for all agents. Do not use other instructions for PM OS work.

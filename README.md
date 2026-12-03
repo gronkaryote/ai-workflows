@@ -7,6 +7,7 @@ Public projects by [@gronkaryote](https://github.com/gronkaryote): AI agents, au
 | Project | What it does | Built with | Status |
 |---------|--------------|------------|--------|
 | [Analytics & Reporting Triage Operator](projects/analytics-reporting-triage-operator/) | Classifies, routes and prioritizes inbound analytics and reporting requests. Returns a decision card with type, owner, readiness, priority, next action and escalation flag. Includes a setup interview, a backlog, and integrations for Power Automate, ServiceNow, Jira and Slack. | Claude, Markdown instruction files, Python, Power Automate | Ready to use |
+| [PM OS](projects/pm-os/) | A folder-based operating system for PM 2.0 work with AI agents. Covers discovery, customer signals, prototyping, living specs, agent orchestration, experiments, analytics, tools and core skills, plus decisions, assumptions, evals, updates, new-role plans and weekly reviews. Includes `setup` (interview, set up, connect), a visual status view, a made-up demo product, write approval and safe updates. | Claude Code, Cursor, Codex, AGENTS.md, Python, MCP | Ready to use |
 
 ## Repository layout
 

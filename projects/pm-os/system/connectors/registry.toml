@@ -1,0 +1,186 @@
+# PM OS connector registry
+#
+# RULE: Every Tier 1 address here comes from an official source. Do not add an address
+# from a blog, a forum or memory. To add one, see system/connectors/README.md.
+#
+# Tier 1: official MCP server. Source is the vendor's own entry in the official MCP Registry
+#         (registry.modelcontextprotocol.io). The registry verifies that the publisher owns
+#         the namespace (domain or GitHub organization). GitHub's entry comes from its own repo.
+# Tier 2: Printing Press library CLI (community-made, NOT made by the vendor).
+#         Install: npx -y @mvanhorn/printing-press-library install <printing_press>
+#         Catalog: https://printingpress.dev
+# A tool with no Tier 1 entry and no Tier 2 entry is "not listed". Use file exports.
+#
+# Checked: 2026-12-03
+
+registry_api = "https://registry.modelcontextprotocol.io/v0/servers?search="
+
+[connectors.linear]
+name = "Linear"
+category = "tickets"
+tier = 1
+url = "https://mcp.linear.app/mcp"
+readonly_url = "https://mcp.linear.app/mcp/readonly"
+auth = "oauth"
+source = "MCP Registry: app.linear/linear"
+printing_press = "linear"
+
+[connectors.atlassian]
+name = "Atlassian (Jira, Confluence)"
+category = "tickets, docs"
+tier = 1
+url = "https://mcp.atlassian.com/v2/mcp"
+auth = "oauth"
+source = "MCP Registry: com.atlassian/atlassian-mcp-server"
+printing_press = "jira"
+
+[connectors.monday]
+name = "monday.com"
+category = "tickets"
+tier = 1
+url = "https://mcp.monday.com/mcp"
+auth = "oauth"
+source = "MCP Registry: com.monday/monday.com"
+
+[connectors.notion]
+name = "Notion"
+category = "docs"
+tier = 1
+url = "https://mcp.notion.com/mcp"
+auth = "oauth"
+source = "MCP Registry: com.notion/mcp"
+printing_press = "notion"
+
+[connectors.airtable]
+name = "Airtable"
+category = "docs, data"
+tier = 1
+url = "https://mcp.airtable.com/mcp"
+auth = "oauth"
+source = "MCP Registry: com.airtable/mcp"
+printing_press = "airtable"
+
+[connectors.figma]
+name = "Figma"
+category = "design"
+tier = 1
+url = "https://mcp.figma.com/mcp"
+auth = "oauth"
+source = "MCP Registry: com.figma.mcp/mcp"
+printing_press = "figma"
+
+[connectors.miro]
+name = "Miro"
+category = "design"
+tier = 1
+url = "https://mcp.miro.com/"
+auth = "oauth"
+source = "MCP Registry: io.github.miroapp/mcp-server (GitHub organization miroapp)"
+
+[connectors.canva]
+name = "Canva"
+category = "design"
+tier = 1
+url = "https://mcp.canva.com/mcp"
+auth = "oauth"
+source = "MCP Registry: com.canva.mcp/mcp"
+
+[connectors.amplitude]
+name = "Amplitude"
+category = "analytics"
+tier = 1
+url = "https://mcp.amplitude.com/mcp"
+eu_url = "https://mcp.eu.amplitude.com/mcp"
+auth = "oauth"
+source = "MCP Registry: com.amplitude/mcp-server"
+printing_press = "amplitude"
+
+[connectors.posthog]
+name = "PostHog"
+category = "analytics"
+tier = 1
+url = "https://mcp.posthog.com/mcp"
+auth = "oauth"
+source = "MCP Registry: com.posthog/mcp"
+printing_press = "posthog"
+
+[connectors.productboard]
+name = "Productboard"
+category = "feedback"
+tier = 1
+url = "https://mcp.productboard.com"
+auth = "oauth"
+source = "MCP Registry: com.productboard/productboard"
+
+[connectors.fireflies]
+name = "Fireflies.ai"
+category = "calls"
+tier = 1
+url = "https://api.fireflies.ai/mcp"
+auth = "oauth or API key (see vendor docs)"
+source = "MCP Registry: ai.fireflies/fireflies"
+printing_press = "fireflies"
+
+[connectors.github]
+name = "GitHub"
+category = "code"
+tier = 1
+url = "https://api.githubcopilot.com/mcp/"
+auth = "oauth"
+source = "github/github-mcp-server README (https://github.com/github/github-mcp-server)"
+printing_press = "github"
+
+# ---------- Tier 2 only (no vendor entry found in the MCP Registry on the check date) ----------
+
+[connectors.slack]
+name = "Slack"
+category = "messages"
+tier = 2
+printing_press = "slack"
+
+[connectors.intercom]
+name = "Intercom"
+category = "feedback"
+tier = 2
+printing_press = "intercom"
+
+[connectors.help-scout]
+name = "Help Scout"
+category = "feedback"
+tier = 2
+printing_press = "help-scout"
+
+[connectors.gainsight]
+name = "Gainsight"
+category = "feedback"
+tier = 2
+printing_press = "gainsight"
+
+[connectors.clickup]
+name = "ClickUp"
+category = "tickets"
+tier = 2
+printing_press = "clickup"
+
+[connectors.zoom]
+name = "Zoom"
+category = "calls"
+tier = 2
+printing_press = "zoom"
+
+[connectors.granola]
+name = "Granola"
+category = "calls"
+tier = 2
+printing_press = "granola"
+
+[connectors.google-analytics]
+name = "Google Analytics"
+category = "analytics"
+tier = 2
+printing_press = "google-analytics"
+
+# ---------- Not listed (use file exports in <ws>/sources/) ----------
+# Asana, Zendesk, Mixpanel, Pendo, Gong, HubSpot, Google Docs, GitLab:
+# no vendor entry in the MCP Registry and no Printing Press entry found on the check date.
+# Look again in the official MCP Registry. If you find a vendor-owned entry, add it here.

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shiftwell AI Draft (prototype)</title>
+<style>
+:root{--bg:#f6f7f9;--ink:#1b1d21;--muted:#666c75;--line:#dfe2e7;--accent:#2f6f5e;--soft:#e7f2ee;--panel:#fff}
+@media (prefers-color-scheme: dark){:root{--bg:#15171b;--ink:#e9eaec;--muted:#9aa0a8;--line:#2d3139;--accent:#6cc4a8;--soft:#1f2d29;--panel:#1c1f24}}
+body{margin:0;font:14px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:20px 16px}
+.note{background:var(--soft);padding:8px 12px;border-radius:8px;margin-bottom:12px}
+button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer}
+.grid{display:grid;grid-template-columns:110px repeat(7,1fr);gap:4px;margin-top:14px;overflow-x:auto}
+.h{font-weight:700;color:var(--muted);font-size:12px}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:4px;font-size:12px}
+.shift{background:var(--soft);border-radius:4px;padding:2px 4px;margin:2px 0;cursor:pointer}
+.why{font-size:11px;color:var(--muted);display:none}
+.shift.open .why{display:block}
+</style></head><body><main>
+<div class="note">Prototype PRO-001. Made-up staff and data. The draft never publishes by itself.</div>
+<h1>Week of next Monday</h1>
+<button id="draft">Draft next week</button> <span id="msg" style="color:var(--muted)"></span>
+<div class="grid" id="grid"></div>
+<p><button id="publish" disabled>Publish after review</button></p>
+<script>
+const days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const staff=[["Alex","Cook"],["Sam","Server"],["Jo","Server"],["Riya","Host"],["Lee","Cook"]];
+const grid=document.getElementById("grid");
+function render(draft){grid.innerHTML="";grid.append(Object.assign(document.createElement("div"),{className:"h",textContent:"Staff"}));
+days.forEach(d=>grid.append(Object.assign(document.createElement("div"),{className:"h",textContent:d})));
+staff.forEach(([n,r],i)=>{grid.append(Object.assign(document.createElement("div"),{className:"h",textContent:n+" ("+r+")"}));
+days.forEach((d,j)=>{const c=document.createElement("div");c.className="cell";
+if(draft&&(i+j)%3!==0){const s=document.createElement("div");s.className="shift";
+s.innerHTML=(j>4?"16:00-23:00":"10:00-16:00")+'<div class="why">Why: '+n+' worked this shift 3 of the last 4 weeks and is available.</div>';
+s.onclick=()=>s.classList.toggle("open");c.append(s);}grid.append(c);});});}
+render(false);
+document.getElementById("draft").onclick=()=>{render(true);document.getElementById("msg").textContent="Draft ready. Click a shift to see why. Edit, then publish.";document.getElementById("publish").disabled=false;};
+document.getElementById("publish").onclick=()=>alert("Prototype: publish is not connected.");
+</script></main></body></html>

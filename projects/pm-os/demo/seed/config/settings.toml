@@ -1,0 +1,34 @@
+# Demo settings for Shiftwell (made-up product).
+schema_version = 1
+
+[profile]
+role = "Senior PM, Scheduling"
+new_job = false
+product_name = "Shiftwell (demo)"
+product_type = "B2B SaaS"
+north_star = "Weekly schedules published on time"
+supporting_metrics = ["Shift swaps approved within 4 hours", "Mobile weekly active staff", "Net revenue retention"]
+
+[cadence]
+sprint_length_days = 14
+update_every_days = 7
+review_day = "Friday"
+spec_stale_days = 30
+decision_review_days = 90
+
+[agents]
+primary = "claude"
+others = ["cursor", "codex"]
+
+[write]
+write_mode = "approve"
+never_write_tools = []
+
+[modules]
+disabled = []
+
+[connectors]
+selected = []
+
+[style]
+ste = true

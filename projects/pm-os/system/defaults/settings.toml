@@ -1,0 +1,38 @@
+# PM OS settings. Setup copies this file to <ws>/config/settings.toml.
+# You can edit the copy. Updates add new keys. Updates do not change your values.
+
+schema_version = 1
+
+[profile]
+role = ""
+new_job = false
+product_name = ""
+product_type = ""
+north_star = ""
+supporting_metrics = []
+
+[cadence]
+sprint_length_days = 14
+update_every_days = 7
+review_day = "Friday"
+spec_stale_days = 30
+decision_review_days = 90
+
+[agents]
+primary = "claude"   # claude, cursor, codex or other
+others = []
+
+[write]
+# "approve": PM OS makes outbox drafts and waits for `approve <id>`.
+# "never": PM OS gives you text to paste. It makes no drafts for tools.
+write_mode = "approve"
+never_write_tools = []
+
+[modules]
+disabled = []
+
+[connectors]
+selected = []
+
+[style]
+ste = true

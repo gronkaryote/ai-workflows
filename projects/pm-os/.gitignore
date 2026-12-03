@@ -1,0 +1,8 @@
+# PM OS: never commit user data or local agent config.
+workspace/*
+!workspace/README.md
+demo-workspace/
+.pmos-mode
+.pmos-backups/
+.mcp.json
+.cursor/mcp.json

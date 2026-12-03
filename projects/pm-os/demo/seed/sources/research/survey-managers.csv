@@ -1,0 +1,13 @@
+respondent,segment,hours_per_week_on_scheduling,top_pain,would_use_ai_draft
+R01,restaurant,4.5,labor cost visibility,yes
+R02,restaurant,3.0,last-minute changes,yes
+R03,clinic,5.0,swap approvals,maybe
+R04,clinic,6.0,swap approvals,no
+R05,retail,2.5,staff miss changes,yes
+R06,restaurant,4.0,building the schedule,yes
+R07,clinic,3.5,license rules,maybe
+R08,retail,3.0,staff miss changes,maybe
+R09,restaurant,5.5,labor cost visibility,yes
+R10,clinic,4.0,swap approvals,maybe
+R11,restaurant,3.5,building the schedule,yes
+R12,retail,2.0,last-minute changes,no
